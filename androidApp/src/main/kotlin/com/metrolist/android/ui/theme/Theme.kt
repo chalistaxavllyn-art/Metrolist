@@ -73,7 +73,7 @@ fun MetrolistTheme(
         }
     }
     val isTv = remember(context) { context.isAndroidTv() }
-    val paletteStyle = Settings.shared.themePaletteStyle
+    val paletteStyle = ThemePaletteStyle.MONOCHROME
 
     val useSystemDynamicColor = dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
 
