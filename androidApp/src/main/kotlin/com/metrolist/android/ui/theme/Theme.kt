@@ -117,12 +117,25 @@ fun MetrolistTheme(
         }
 
     val colorScheme =
-        remember(baseColorScheme, pureBlack, darkTheme) {
-            if (darkTheme && pureBlack) {
-                baseColorScheme.pureBlack()
-            } else {
-                baseColorScheme
-            }
+    remember(baseColorScheme, pureBlack, darkTheme) {
+        baseColorScheme.copy(
+            background = Color(0xFF000000),
+            surface = Color(0xFF000000),
+            surfaceDim = Color(0xFF000000),
+            surfaceBright = Color(0xFF222225),
+            surfaceContainerLowest = Color(0xFF000000),
+            surfaceContainerLow = Color(0xFF222225),
+            surfaceContainer = Color(0xFF222225),
+            surfaceContainerHigh = Color(0xFF222225),
+            surfaceContainerHighest = Color(0xFF222225),
+            surfaceVariant = Color(0xFF222225),
+            primary = Color(0xFFBFC3C9),
+            onPrimary = Color(0xFF000000),
+            onBackground = Color(0xFFFFFFFF),
+            onSurface = Color(0xFFFFFFFF),
+            onSurfaceVariant = Color(0xFFA1A1AA),
+        )
+    }
         }
 
     val motionScheme = remember { MotionScheme.expressive() }
