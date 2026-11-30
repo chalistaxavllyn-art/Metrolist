@@ -466,7 +466,7 @@ fun MetrolistApp(
             .takeIf { songArtworkColorsEnabled }
     MetrolistTheme(
         darkTheme = darkTheme,
-        dynamicColor = materialYouEnabled && hasDynamicColorSdk && artworkSeedColor == null,
+        dynamicColor = false,
         themeColor =
             resolveThemeSeedColor(
                 materialYouEnabled = materialYouEnabled,
