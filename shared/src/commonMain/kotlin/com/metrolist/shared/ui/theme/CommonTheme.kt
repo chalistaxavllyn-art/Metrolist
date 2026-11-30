@@ -145,19 +145,9 @@ private fun generatedColorScheme(
     contrastLevel: Double,
 ): ColorScheme =
     dynamicColorScheme(
-        seedColor = seedColor,
+        seedColor = Color(0xFFBFC3C9),
         isDark = isDark,
-        style =
-            when (paletteStyle) {
-                ThemePaletteStyle.TONAL_SPOT -> PaletteStyle.TonalSpot
-                ThemePaletteStyle.VIBRANT -> PaletteStyle.Vibrant
-                ThemePaletteStyle.EXPRESSIVE -> PaletteStyle.Expressive
-                ThemePaletteStyle.RAINBOW -> PaletteStyle.Rainbow
-                ThemePaletteStyle.FRUIT_SALAD -> PaletteStyle.FruitSalad
-                ThemePaletteStyle.MONOCHROME -> PaletteStyle.Monochrome
-                ThemePaletteStyle.NEUTRAL -> PaletteStyle.Neutral
-                ThemePaletteStyle.CONTENT -> PaletteStyle.Content
-            },
+        style = PaletteStyle.Monochrome,
         contrastLevel = contrastLevel,
         specVersion = ColorSpec.SpecVersion.SPEC_2025,
     )
