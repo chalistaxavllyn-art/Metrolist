@@ -136,7 +136,6 @@ fun MetrolistTheme(
             onSurfaceVariant = Color(0xFFA1A1AA),
         )
     }
-        }
 
     val motionScheme = remember { MotionScheme.expressive() }
     val animatedColorScheme = animateColorScheme(colorScheme, motionScheme)
