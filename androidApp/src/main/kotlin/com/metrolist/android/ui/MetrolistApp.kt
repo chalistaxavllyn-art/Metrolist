@@ -2,6 +2,8 @@
 
 package com.metrolist.android.ui
 
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import android.app.SearchManager
 import android.content.Context
 import android.content.Intent
@@ -412,6 +414,9 @@ fun MetrolistApp(
 ) {
     val hasDynamicColorSdk = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
     val context = LocalContext.current
+    var onboardingUsername by remember {
+    mutableStateOf(Settings.shared.onboardingUsername)
+    }
     val directionToNavigationRail = if (LocalLayoutDirection.current == LayoutDirection.Ltr) FocusDirection.Left else FocusDirection.Right
     val stopPlaybackLabel = stringResource(Res.string.menu_stop)
     val isLandscape = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
@@ -1550,7 +1555,7 @@ fun MetrolistApp(
                                                         emptyList()
                                                     }
                                                 val topBarActions: @Composable RowScope.() -> Unit = {
-                                                    if (navigationState.topLevelRoute == Screen.Home && Screen.History !in railScreens) {
+                                                    if (false && navigationState.topLevelRoute == Screen.Home && Screen.History !in railScreens) {
                                                         TopBarIconButton(
                                                             floating = useFloatingTopBar,
                                                             onClick = { navigator.navigate(Screen.History) },
@@ -1617,7 +1622,7 @@ fun MetrolistApp(
                                                             )
                                                         }
                                                     }
-                                                    if (!hasDesktopCaption) {
+                                                    if (!hasDesktopCaption && navigationState.topLevelRoute != Screen.Home) {
                                                         appAccountButton(if (useFloatingTopBar) Modifier.floatingBarCircle() else Modifier)
                                                     }
                                                 }
