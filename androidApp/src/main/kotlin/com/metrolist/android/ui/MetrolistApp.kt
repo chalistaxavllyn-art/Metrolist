@@ -208,6 +208,7 @@ import com.metrolist.android.ui.screens.BrowseScreen
 import com.metrolist.android.ui.screens.DownloadsScreen
 import com.metrolist.android.ui.screens.HistoryScreen
 import com.metrolist.android.ui.screens.HomeScreen
+import com.metrolist.android.ui.screens.OnboardingScreen
 import com.metrolist.android.ui.screens.HomeSectionScreen
 import com.metrolist.android.ui.screens.IntegrationsScreen
 import com.metrolist.android.ui.screens.LibraryScreen
@@ -394,6 +395,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.time.LocalTime
 import org.jetbrains.compose.resources.getPluralString
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
@@ -975,13 +977,21 @@ fun MetrolistApp(
         val overscrollFactory = LocalOverscrollFactory.current
 
         var tvAppHasFocus by remember { mutableStateOf(false) }
+        if (onboardingUsername.isBlank()) {
+    OnboardingScreen(
+        onContinue = { name ->
+            Settings.shared.onboardingUsername = name
+            onboardingUsername = name
+        }
+    )
+} else {
         NavigationContentProvider(
             miniPlayerContentInset,
             LocalTvAppHasFocus provides { tvAppHasFocus },
             LocalTvNavigationFocusFallback provides {
                 shouldShowNavigationBar && useNavigationRail &&
                     runCatching { selectedRailFocusRequester.requestFocus() }.getOrDefault(false)
-            },
+            }, 
             LocalOverscrollFactory provides overscrollFactory,
             LocalNavigator provides navigator,
             LocalNavigationContainerState provides navigator.state.containers,
@@ -1108,6 +1118,7 @@ fun MetrolistApp(
                         }
                     }
                 }
+            }
                 ListenTogetherPlaybackRequestHandler(playerConnection)
                 BoxWithConstraints(
                     Modifier
@@ -1521,7 +1532,7 @@ fun MetrolistApp(
                                                     if (navigationState.topLevelRoute == Screen.Home) {
                                                         Row(verticalAlignment = Alignment.CenterVertically) {
                                                             Image(
-                                                                painter = painterResource(R.drawable.aetheris_foreground)
+                                                                painter = painterResource(R.drawable.aetheris_foreground),
                                                                 contentDescription = "Aetheris",
                                                                 modifier = Modifier.size(32.dp),
                                                             ) 
@@ -1552,6 +1563,24 @@ fun MetrolistApp(
         )
     }
                                                 }
+                                                val topBarSubtitle: @Composable () -> Unit = {
+    if (navigationState.topLevelRoute == Screen.Home) {
+        val greeting = when (LocalTime.now().hour) {
+            in 4..10 -> "Selamat pagi"
+            in 11..14 -> "Selamat siang"
+            in 15..17 -> "Selamat sore"
+            else -> "Selamat malam"
+        }
+
+        Column {
+            Text("$greeting, $onboardingUsername!")
+
+            if (!playbackNetworkState.connected) {
+                Text(stringResource(Res.string.offline_mode))
+            }
+        }
+    }
+ }
                                                 // The desktop rail already lists these destinations, so the app bar must not repeat them.
                                                 val railScreens =
                                                     if (useDesktopUi) {
