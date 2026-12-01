@@ -694,6 +694,7 @@ class Settings(
     var discordClientUuid by preference("")
 
     var lastFmUsername by preference("")
+    var onboardingUsername by preference("")
     var lastFmSession by preference("")
     var lastFmSessionExpired by preference(false)
     var lastFmEnabled by preference(true)
