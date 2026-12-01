@@ -21,6 +21,7 @@ import androidx.compose.foundation.LocalOverscrollFactory
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusGroup
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -101,6 +102,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.focusRestorer
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -1515,35 +1517,40 @@ fun MetrolistApp(
                                         contentWindowInsets = WindowInsets(0),
                                         topBar = {
                                             if (shouldShowTopBar) {
-                                                val topBarTitle: @Composable () -> Unit = {
-                                                    AppTitleWithUpdateWarning(
-                                                        title =
-                                                            when (navigationState.topLevelRoute) {
-                                                                Screen.Home -> {
-                                                                    stringResource(Res.string.home)
-                                                                }
-
-                                                                Screen.Library -> {
-                                                                    stringResource(Res.string.filter_library)
-                                                                }
-
-                                                                Screen.EasterEgg -> {
-                                                                    stringResource(Res.string.mysterious_fourth_tab)
-                                                                }
-
-                                                                else -> {
-                                                                    ""
-                                                                }
-                                                            },
-                                                        showWarning = hasPendingUpdate && navigationState.topLevelRoute == Screen.Home,
-                                                    )
-                                                }
-                                                val topBarSubtitle: @Composable () -> Unit = {
-                                                    if (navigationState.topLevelRoute == Screen.Home &&
-                                                        !playbackNetworkState.connected
-                                                    ) {
-                                                        Text(stringResource(Res.string.offline_mode))
-                                                    }
+                                                val topBarTitle: @Composable () -> Unit = { 
+                                                    if (navigationState.topLevelRoute == Screen.Home) {
+                                                        Row(verticalAlignment = Alignment.CenterVertically) {
+                                                            Image(
+                                                                painter = painterResource(R.drawable.aetheris_foreground)
+                                                                contentDescription = "Aetheris",
+                                                                modifier = Modifier.size(32.dp),
+                                                            ) 
+                                                            Spacer(Modifier.width(8.dp))
+                                                            Text(
+                                                                text = "Aetheris",
+                                                                style = MaterialTheme.typography.titleLargeEmphasized,
+                                                                color = Color.White,
+                                                            )
+                                                            if (hasPendingUpdate) {
+                                                                Text(
+                                                                    stringResource(Res.string.updates_pending_parenthetical),
+                                                                    modifier = Modifier.padding(start = 8.dp),
+                                                                    color = MaterialTheme.colorScheme.error,
+                                                                    style = MaterialTheme.typography.labelLarge,
+                                                                    fontWeight = FontWeight.Bold,
+                                                              )
+                                                                    }
+                                                        }
+    } else {
+        AppTitleWithUpdateWarning(
+            title = when (navigationState.topLevelRoute) {
+                Screen.Library -> stringResource(Res.string.filter_library)
+                Screen.EasterEgg -> stringResource(Res.string.mysterious_fourth_tab)
+                else -> ""
+            },
+            showWarning = false,
+        )
+    }
                                                 }
                                                 // The desktop rail already lists these destinations, so the app bar must not repeat them.
                                                 val railScreens =
