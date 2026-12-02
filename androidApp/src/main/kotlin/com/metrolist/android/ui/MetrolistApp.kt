@@ -4,6 +4,9 @@ package com.metrolist.android.ui
 
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.width
+import com.metrolist.android.R
 import android.app.SearchManager
 import android.content.Context
 import android.content.Intent
