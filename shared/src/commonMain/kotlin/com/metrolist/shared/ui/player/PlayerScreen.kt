@@ -2319,7 +2319,7 @@ fun PlayerScreen(
                                                             hapticManager.perform(HapticEvent.PRESS)
                                                             viewModel.next()
                                                         },
-                                                        sideButtonColor = textBackgroundColor,
+                                                        sideButtonColor = Color(0xFFBFC3C9),
                                                         modifier = Modifier.fillMaxWidth(),
                                                     )
                                                 }
