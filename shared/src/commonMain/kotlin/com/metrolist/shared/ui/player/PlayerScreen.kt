@@ -824,14 +824,10 @@ fun PlayerScreen(
     }
 
     val backgroundColor =
-        when (playerBackground) {
-            PlayerBackgroundStyle.BLURRED_ARTWORK,
-            PlayerBackgroundStyle.GRADIENT,
-            PlayerBackgroundStyle.ANIMATED_GRADIENT,
-            PlayerBackgroundStyle.SOLID,
-            PlayerBackgroundStyle.LIQUID,
-            -> MaterialTheme.colorScheme.surfaceContainer
-        }
+    when (playerBackground) {
+        PlayerBackgroundStyle.SOLID -> Color.Black
+        else -> MaterialTheme.colorScheme.surfaceContainer
+    }
 
     val (sideButtonContainerColor, sideButtonContentColor) =
         if (isCanvasBackdropVisible) {
