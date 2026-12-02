@@ -452,7 +452,7 @@ Settings.shared.discordAvatar.isNotBlank()
 add(
 OnboardingAccount(
 service = discord,
-displayName = Settings.shared.discordName.ifBlank { Settings.shared.discordUsername }
+displayName = Settings.shared.discordName.ifBlank { Settings.shared.discordUsername },
 imageUrl = Settings.shared.discordAvatar.ifBlank { null },
                     fallbackIcon = MetrolistIconsBrand.Discord,
                 ),
