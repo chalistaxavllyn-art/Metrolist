@@ -77,7 +77,7 @@ fun VintagePlayerControls(
     onSkipNext: (() -> Unit)?,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    sideButtonColor: Color = MaterialTheme.colorScheme.onSurface,
+    sideButtonColor: Color = Color(0xFFBFC3C9),
     buttonSize: Dp = 80.dp,
     iconSize: Dp = 64.dp,
     playButtonSize: Dp = buttonSize,
@@ -148,7 +148,7 @@ fun VintagePlayerControls(
                     colors =
                         IconButtonDefaults.iconToggleButtonColors(
                             contentColor = sideButtonColor.copy(alpha = 0.6f),
-                            checkedContentColor = MaterialTheme.colorScheme.primary,
+                            checkedContentColor = Color(0xFFBFC3C9),
                         ),
                     modifier = Modifier.tvFocusHighlight(CircleShape),
                     shapes = IconButtonDefaults.toggleableShapes(),
@@ -235,7 +235,7 @@ fun VintagePlayerControls(
                         IconButtonDefaults.iconButtonColors(
                             contentColor =
                                 if (repeatMode != RepeatMode.OFF) {
-                                    MaterialTheme.colorScheme.primary
+                                    Color(0xFFBFC3C9)
                                 } else {
                                     sideButtonColor.copy(alpha = 0.6f)
                                 },
