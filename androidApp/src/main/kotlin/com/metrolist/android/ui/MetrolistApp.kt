@@ -2,7 +2,6 @@
 
 package com.metrolist.android.ui
 
-import androidx.compose.foundation.layout.weight
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.foundation.layout.Spacer
