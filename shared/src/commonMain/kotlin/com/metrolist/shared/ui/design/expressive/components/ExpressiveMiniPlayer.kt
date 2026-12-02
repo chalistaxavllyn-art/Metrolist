@@ -135,8 +135,10 @@ fun ExpressiveMiniPlayer(
     val buttons = settings.expressiveMiniPlayerButtons
     val haptics = rememberMetrolistHaptics()
     val scheme = MaterialTheme.colorScheme
-    val containerColor = scheme.primaryContainer
-    val onContainer = scheme.onPrimaryContainer
+    val containerColor = Color(0xFF222225)
+    val onContainer = Color(0xFFFFFFFF)
+    val silver = Color(0xFFBFC3C9)
+    val mutedGray = Color(0xFFA1A1AA)
     val artworkShape = if (settings.expressiveMiniPlayerCookieArtwork) currentSongArtworkShape() else CircleShape
     val marquee = rememberTrackMarquee(song.id, active, 3_000L)
     val layoutDirection = LocalLayoutDirection.current
@@ -303,7 +305,7 @@ fun ExpressiveMiniPlayer(
                     Text(
                         text = song.artists.joinToString { it.displayName },
                         style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, letterSpacing = 0.sp),
-                        color = onContainer.copy(alpha = 0.7f),
+                        color = mutedGray,
                         maxLines = 1,
                         softWrap = false,
                         overflow = TextOverflow.Ellipsis,
@@ -402,7 +404,7 @@ fun ExpressiveMiniPlayer(
                                                 if (isLiked) Res.string.remove_from_favorites else Res.string.add_to_favorites,
                                             ),
                                         background = scheme.onPrimary,
-                                        tint = if (isLiked) scheme.error else scheme.primary,
+                                        tint = if (isLiked) scheme.error else silver,
                                         enabled = onLike != null,
                                         onClick = {
                                             haptics.toggle(!isLiked)
