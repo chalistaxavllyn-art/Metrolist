@@ -2298,7 +2298,7 @@ private fun GitHubRelease.changelogSnippet(): String {
         lines.indexOfFirst { line ->
             line.startsWith('#') && !line.contains("maintenance mode", ignoreCase = true)
         }
-    val startIndex =
+        val startIndex =
         when {
             versionHeading >= 0 -> versionHeading + 1
             firstChangesHeading >= 0 -> firstChangesHeading
@@ -2307,8 +2307,7 @@ private fun GitHubRelease.changelogSnippet(): String {
     return lines
         .subList(startIndex, lines.size)
         .take(15)
-        .joinToString("
-")
+        .joinToString("\n")
 }
 
 val navTabMetadata: Map<String, Any> = mapOf("nav_tab" to true)
@@ -2396,12 +2395,12 @@ fun Intent.toIncomingDestination(): IncomingDestination? {
                 listOfNotNull(dataString)
             }
 
-            Intent.ACTION_SEND -> {
+                        Intent.ACTION_SEND -> {
                 if (type == "text/plain") {
                     getCharSequenceExtra(Intent.EXTRA_TEXT)
                         ?.toString()
                         ?.trim()
-                        ?.split(Regex("\s+"))
+                        ?.split(Regex("\\s+"))
                         .orEmpty()
                 } else {
                     emptyList()
