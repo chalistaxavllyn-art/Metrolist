@@ -1698,9 +1698,7 @@ fun MetrolistApp(
                                                                 navigationIconContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
                                                             ),
                                                     )
-                                                }
-                                            }
-                                        },
+                                                },
                                         modifier =
                                             Modifier
                                                 .nestedScroll(topAppBarScrollBehavior.nestedScrollConnection),
@@ -1869,7 +1867,6 @@ fun MetrolistApp(
                                                             )
                                                         }
                                                     }
-                                                }
 
                                                 installedReleaseNotes?.let { release ->
                                                     ReleaseNotesSheet(
@@ -1880,13 +1877,6 @@ fun MetrolistApp(
                                                         },
                                                     )
                                                 }
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-
                         BottomSheet(
                             state = playerBottomSheetState,
                             modifier =
@@ -2025,7 +2015,6 @@ fun MetrolistApp(
                                 },
                             )
                         }
-                    }
 
                     SnackbarHost(
                         hostState = snackbarHostState,
@@ -2114,12 +2103,6 @@ fun MetrolistApp(
                             }
                         }
                     }
-                }
-            }
-        }
-    }
-}
-
 @Composable
 private fun ListenTogetherPlaybackRequestHandler(playerConnection: PlayerConnection) {
     var request by remember { mutableStateOf<ListenTogetherPlaybackRequest?>(null) }
