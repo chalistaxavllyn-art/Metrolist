@@ -1,6 +1,7 @@
 @file:OptIn(ExperimentalMaterial3ExpressiveApi::class)
 
 package com.metrolist.android.ui
+val LocalImmersiveContent = compositionLocalOf { false }
 
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
