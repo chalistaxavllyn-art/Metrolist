@@ -1121,7 +1121,6 @@ fun MetrolistApp(
                         }
                     }
                 }
-            }
                 ListenTogetherPlaybackRequestHandler(playerConnection)
                 BoxWithConstraints(
                     Modifier
